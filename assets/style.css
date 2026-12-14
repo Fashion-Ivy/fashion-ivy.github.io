@@ -124,3 +124,6 @@ header.site nav{display:flex;align-items:center;flex-wrap:wrap}
 .lb-close:hover,.lb-close:focus-visible{background:rgba(255,255,255,.3)}
 .lb-buy{display:inline-block;padding:12px 28px;text-decoration:none;border-radius:2px;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
 @media(prefers-reduced-motion:reduce){.lb,.lb figure{transition:none}}
+.which{background:#fff;border-left:4px solid var(--wine);padding:16px 20px;margin:24px 0;border-radius:0 4px 4px 0}
+.which h2{font-size:1.2rem;margin:0 0 8px}.which ul{margin:0;padding-left:18px}.which li{margin:6px 0}
+.fit{font-size:.95rem;margin:.35em 0}.fit strong{color:var(--ivy)}.fit.skip strong{color:var(--wine)}
