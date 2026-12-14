@@ -57,18 +57,15 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .shop-look{background:#fff;border-radius:4px;padding:18px 20px;margin:20px 0}
 .shop-look h3{margin:0 0 10px;font-size:1.15rem}
 .shop-look ul{list-style:none;margin:0;padding:0}
-.shop-look li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-top:1px solid #eee8de}
-.shop-look li:first-child{border-top:0}
-.shop-look li span{display:block;color:var(--muted);font-size:.9rem}
-.shop-look .btn{padding:9px 18px;font-size:.78rem;white-space:nowrap}
 .tips{padding-left:20px}.tips li{margin:8px 0}
 #tips,#faq{margin-top:48px;scroll-margin-top:16px}#faq h3{font-size:1.15rem;margin:1.2em 0 .2em}
 .end-cta{background:var(--ivy);color:var(--cream);padding:32px 28px;border-radius:4px;margin-top:48px;text-align:center}
 .end-cta h2{color:#fff;margin-top:0}.end-cta a{color:#fff}.end-cta .btn{background:var(--blush);color:var(--ivy-dark)}.end-cta .btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .end-cta .small{font-size:.85rem;margin-bottom:0}
-@media(max-width:520px){.shop-look li{flex-direction:column;align-items:flex-start}}
-.shop-look li{display:grid;grid-template-columns:1fr auto;gap:16px}
-.pimg{display:flex;align-items:center;justify-content:center;width:80px;height:80px;background:#fff;border:1px solid #eee8de;border-radius:4px;overflow:hidden}
-.pimg img{max-width:72px;max-height:72px;object-fit:contain}
-.pimg.noimg img{display:none}.pimg.noimg::after{content:"View on Amazon";font-size:.65rem;color:var(--muted);text-align:center;padding:4px}
-@media(max-width:520px){.shop-look li{grid-template-columns:1fr}.pimg{width:72px;height:72px}.pimg img{max-width:64px;max-height:64px}.shop-look li .btn{grid-column:1/-1;text-align:center}}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0;border-top:1px solid #eee8de}
+.pick:first-child{border-top:0}
+.pick-text{flex:1 1 auto;min-width:0}
+.pick-text strong{display:block}
+.pick-text span{display:block;color:var(--muted);font-size:.9rem}
+.pick .btn{flex:0 0 auto;padding:9px 18px;font-size:.78rem;white-space:nowrap}
+@media(max-width:520px){.pick{flex-direction:column;align-items:stretch;gap:10px}.pick .btn{text-align:center}}
