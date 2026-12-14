@@ -69,3 +69,6 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .pick-text span{display:block;color:var(--muted);font-size:.9rem}
 .pick .btn{flex:0 0 auto;padding:9px 18px;font-size:.78rem;white-space:nowrap}
 @media(max-width:520px){.pick{flex-direction:column;align-items:stretch;gap:10px}.pick .btn{text-align:center}}
+.pick .pimg{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eee8de;border-radius:4px;overflow:hidden}
+.pick .pimg img{max-width:64px;max-height:64px;object-fit:contain}
+@media(max-width:520px){.pick{flex-wrap:wrap;flex-direction:row;align-items:center}.pick .pick-text{flex:1 1 0}.pick .btn{flex:1 1 100%}}

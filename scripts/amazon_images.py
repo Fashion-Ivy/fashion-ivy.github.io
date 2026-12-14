@@ -1,0 +1,94 @@
+"""Fill product photos on posts from Amazon's Creators API.
+
+Runs in GitHub Actions. Reads every <li class="pick" data-asin="..."> in posts/*.html,
+asks the Creators API for each product's primary image, and writes it into the card.
+Amazon asks that product data be refreshed at least every 24 hours, so this runs daily.
+"""
+import base64, glob, html, json, os, re, sys, urllib.request
+
+CLIENT_ID = os.environ.get("CREATORS_CLIENT_ID", "").strip()
+CLIENT_SECRET = os.environ.get("CREATORS_CLIENT_SECRET", "").strip()
+VERSION = (os.environ.get("CREATORS_VERSION") or "3.1").strip()
+TAG = os.environ.get("PARTNER_TAG", "fashionivyblog-20").strip()
+MARKET = "www.amazon.com"
+
+if not CLIENT_ID or not CLIENT_SECRET:
+    sys.exit("Missing CREATORS_CLIENT_ID / CREATORS_CLIENT_SECRET secrets.")
+
+
+def post(url, data, headers):
+    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return json.load(r)
+
+
+def token():
+    if VERSION.startswith("2"):
+        region = {"2.1": "us-east-1", "2.2": "eu-south-2", "2.3": "us-west-2"}[VERSION]
+        basic = base64.b64encode(f"{CLIENT_ID}:{CLIENT_SECRET}".encode()).decode()
+        body = b"grant_type=client_credentials&scope=creatorsapi/default"
+        res = post(f"https://creatorsapi.auth.{region}.amazoncognito.com/oauth2/token", body,
+                   {"Content-Type": "application/x-www-form-urlencoded", "Authorization": f"Basic {basic}"})
+        return f"Bearer {res['access_token']}, Version {VERSION}"
+    host = {"3.1": "api.amazon.com", "3.2": "api.amazon.co.uk", "3.3": "api.amazon.co.jp"}[VERSION]
+    body = json.dumps({"grant_type": "client_credentials", "client_id": CLIENT_ID,
+                       "client_secret": CLIENT_SECRET, "scope": "creatorsapi::default"}).encode()
+    res = post(f"https://{host}/auth/o2/token", body, {"Content-Type": "application/json"})
+    return f"Bearer {res['access_token']}"
+
+
+def find(obj, key):
+    """Walk the response and yield every dict that has `key` (keeps us safe from casing/nesting changes)."""
+    if isinstance(obj, dict):
+        if key in obj:
+            yield obj
+        for v in obj.values():
+            yield from find(v, key)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from find(v, key)
+
+
+def images(asins, auth):
+    out = {}
+    for i in range(0, len(asins), 10):
+        body = json.dumps({"itemIds": asins[i:i + 10], "itemIdType": "ASIN", "marketplace": MARKET,
+                           "partnerTag": TAG, "resources": ["images.primary.medium"]}).encode()
+        res = post("https://creatorsapi.amazon/catalog/v1/getItems", body,
+                   {"Authorization": auth, "Content-Type": "application/json", "x-marketplace": MARKET})
+        for item in find(res, "asin"):
+            url = None
+            for im in find(item, "medium"):
+                if isinstance(im["medium"], dict) and im["medium"].get("url"):
+                    url = im["medium"]["url"]
+                    break
+            if url:
+                out[item["asin"]] = url
+        for err in find(res, "errors"):
+            print("API errors:", json.dumps(err["errors"])[:500])
+    return out
+
+
+files = glob.glob("posts/*.html")
+pick_re = re.compile(r'<li class="pick" data-asin="([A-Z0-9]{10})">(?:<a class="pimg".*?</a>)?', re.S)
+asins = sorted({a for f in files for a in pick_re.findall(open(f, encoding="utf-8").read())})
+print(f"{len(asins)} products")
+found = images(asins, token())
+print(f"{len(found)} images found")
+
+for f in files:
+    s = open(f, encoding="utf-8").read()
+
+    def fill(m):
+        asin = m.group(1)
+        head = f'<li class="pick" data-asin="{asin}">'
+        if asin not in found:
+            return head
+        link = html.escape(f"https://www.amazon.com/dp/{asin}?tag={TAG}")
+        return (head + f'<a class="pimg" href="{link}" rel="sponsored nofollow noopener" target="_blank">'
+                f'<img src="{html.escape(found[asin])}" alt="" loading="lazy"></a>')
+
+    new = pick_re.sub(fill, s)
+    if new != s:
+        open(f, "w", encoding="utf-8").write(new)
+        print("updated", f)

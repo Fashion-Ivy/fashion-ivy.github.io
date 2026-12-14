@@ -1,0 +1,31 @@
+name: Refresh Amazon product photos
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"   # daily; Amazon asks for product data to be refreshed every 24h
+  push:
+    branches: [main]
+    paths: ["posts/**"]
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch product photos
+        env:
+          CREATORS_CLIENT_ID: ${{ secrets.CREATORS_CLIENT_ID }}
+          CREATORS_CLIENT_SECRET: ${{ secrets.CREATORS_CLIENT_SECRET }}
+          CREATORS_VERSION: ${{ secrets.CREATORS_VERSION }}
+        run: python scripts/amazon_images.py
+      - name: Commit changes
+        run: |
+          if git diff --quiet; then echo "No changes"; exit 0; fi
+          git config user.name "fashion-ivy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Refresh Amazon product photos"
+          git push
