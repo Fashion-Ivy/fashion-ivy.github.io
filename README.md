@@ -7,3 +7,6 @@ Fashion blog site, hosted free on GitHub Pages. Plain HTML and CSS, no build ste
 - `shop.html` quick shop page for affiliate picks
 - `about.html`, `disclosure.html`
 - `assets/style.css` colors and fonts (change the `:root` values to restyle the site)
+
+## Search
+`search.html` + `assets/search.js` search the site in the browser. They find posts by reading the home page, so **a new post becomes searchable once it has a card on `index.html`**. Each `<section class="look" id="...">` in a post shows up as its own result. Shop items are included once their link isn't `#`.
