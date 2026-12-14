@@ -1,0 +1,21 @@
+name: Search Amazon products
+on:
+  workflow_dispatch:
+    inputs:
+      queries:
+        description: "One search per line"
+        required: true
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - env:
+          CREATORS_CLIENT_ID: ${{ secrets.CREATORS_CLIENT_ID }}
+          CREATORS_CLIENT_SECRET: ${{ secrets.CREATORS_CLIENT_SECRET }}
+          CREATORS_VERSION: ${{ secrets.CREATORS_VERSION }}
+          QUERIES: ${{ inputs.queries }}
+        run: python scripts/amazon_search.py

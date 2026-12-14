@@ -63,7 +63,7 @@ def images(asins, auth):
                 if isinstance(im["medium"], dict) and im["medium"].get("url"):
                     url = im["medium"]["url"]
                     break
-            if url:
+            if url and not url.endswith(".gif"):  # .gif = Amazon's "no image" placeholder
                 out[item["asin"]] = url
         for err in find(res, "errors"):
             print("API errors:", json.dumps(err["errors"])[:500])
