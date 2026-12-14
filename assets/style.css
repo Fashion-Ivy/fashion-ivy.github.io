@@ -67,8 +67,8 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .end-cta h2{color:#fff;margin-top:0}.end-cta a{color:#fff}.end-cta .btn{background:var(--blush);color:var(--ivy-dark)}.end-cta .btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .end-cta .small{font-size:.85rem;margin-bottom:0}
 @media(max-width:520px){.shop-look li{flex-direction:column;align-items:flex-start}}
-.shop-look li{display:grid;grid-template-columns:80px 1fr auto;gap:16px}
+.shop-look li{display:grid;grid-template-columns:1fr auto;gap:16px}
 .pimg{display:flex;align-items:center;justify-content:center;width:80px;height:80px;background:#fff;border:1px solid #eee8de;border-radius:4px;overflow:hidden}
 .pimg img{max-width:72px;max-height:72px;object-fit:contain}
 .pimg.noimg img{display:none}.pimg.noimg::after{content:"View on Amazon";font-size:.65rem;color:var(--muted);text-align:center;padding:4px}
-@media(max-width:520px){.shop-look li{grid-template-columns:72px 1fr}.pimg{width:72px;height:72px}.pimg img{max-width:64px;max-height:64px}.shop-look li .btn{grid-column:1/-1;text-align:center}}
+@media(max-width:520px){.shop-look li{grid-template-columns:1fr}.pimg{width:72px;height:72px}.pimg img{max-width:64px;max-height:64px}.shop-look li .btn{grid-column:1/-1;text-align:center}}
