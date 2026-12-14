@@ -106,3 +106,21 @@ header.site nav{display:flex;align-items:center;flex-wrap:wrap}
 .shop-picks .pick .pick-text strong{font-family:var(--serif);font-size:1.05rem;line-height:1.3;margin-bottom:4px}
 .shop-picks .pick .btn{flex:none;text-align:center;width:100%}
 @media(max-width:520px){.shop-picks{grid-template-columns:1fr 1fr;gap:12px}.shop-picks .pick{padding:10px;gap:8px;flex-direction:column;flex-wrap:nowrap}.shop-picks .pick .pick-text{flex:1 1 auto}.shop-picks .pick .pick-text span{display:none}.shop-picks .pick .pick-text strong{font-size:.95rem}.shop-picks .pick .btn{flex:none;padding:8px 10px}.shop-page .section-title h1{font-size:2rem}}
+/* burgundy shop buttons */
+:root{--wine:#7a1f2b;--wine-dark:#5c1520}
+.pick .btn,.product .btn,.lb-buy{background:var(--wine);color:#fff}
+.pick .btn:hover,.product .btn:hover,.lb-buy:hover{background:var(--wine-dark)}
+/* click-to-enlarge */
+.zoomable{cursor:zoom-in}
+.lb{position:fixed;inset:0;z-index:1000;background:rgba(20,28,23,.94);display:flex;align-items:center;justify-content:center;padding:56px 16px 24px;opacity:0;transition:opacity .2s}
+.lb.open{opacity:1}
+.lb[hidden]{display:none}
+.lb figure{margin:0;max-width:min(92vw,900px);max-height:100%;display:flex;flex-direction:column;align-items:center;gap:14px;transform:scale(.92);transition:transform .2s}
+.lb.open figure{transform:scale(1)}
+.lb img{max-width:100%;max-height:calc(100vh - 190px);object-fit:contain;border-radius:4px;background:#fff;cursor:zoom-out}
+.lb figcaption{color:#fff;text-align:center;font-size:.95rem;max-width:560px}
+.lb figcaption strong{display:block;font-family:var(--serif);font-size:1.2rem;margin-bottom:8px}
+.lb-close{position:absolute;top:10px;right:12px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.lb-close:hover,.lb-close:focus-visible{background:rgba(255,255,255,.3)}
+.lb-buy{display:inline-block;padding:12px 28px;text-decoration:none;border-radius:2px;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+@media(prefers-reduced-motion:reduce){.lb,.lb figure{transition:none}}

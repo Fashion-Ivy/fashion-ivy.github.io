@@ -1,7 +1,7 @@
 """Fill product photos on posts from Amazon's Creators API.
 
 Runs in GitHub Actions. Reads every <li class="pick" data-asin="..."> in posts/*.html and shop.html,
-asks the Creators API for each product's primary image, and writes it into the card.
+asks the Creators API for each product's primary image (medium for the card, large for click-to-enlarge), and writes it into the card.
 Amazon asks that product data be refreshed at least every 24 hours, so this runs daily.
 """
 import base64, glob, html, json, os, re, sys, time, urllib.error, urllib.request
@@ -62,17 +62,20 @@ def images(asins, auth):
     out = {}
     for i in range(0, len(asins), 10):
         body = json.dumps({"itemIds": asins[i:i + 10], "itemIdType": "ASIN", "marketplace": MARKET,
-                           "partnerTag": TAG, "resources": ["images.primary.medium"]}).encode()
+                           "partnerTag": TAG, "resources": ["images.primary.medium", "images.primary.large"]}).encode()
         res = post("https://creatorsapi.amazon/catalog/v1/getItems", body,
                    {"Authorization": auth, "Content-Type": "application/json", "x-marketplace": MARKET})
         for item in find(res, "asin"):
-            url = None
-            for im in find(item, "medium"):
-                if isinstance(im["medium"], dict) and im["medium"].get("url"):
-                    url = im["medium"]["url"]
-                    break
-            if url and not url.endswith(".gif"):  # .gif = Amazon's "no image" placeholder
-                out[item["asin"]] = url
+            urls = {}
+            for size in ("medium", "large"):
+                for im in find(item, size):
+                    if isinstance(im[size], dict) and im[size].get("url"):
+                        urls[size] = im[size]["url"]
+                        break
+            med = urls.get("medium")
+            if med and not med.endswith(".gif"):  # .gif = Amazon's "no image" placeholder
+                large = urls.get("large")
+                out[item["asin"]] = (med, large if large and not large.endswith(".gif") else med)
         for err in find(res, "errors"):
             print("API errors:", json.dumps(err["errors"])[:500])
     return out
@@ -95,7 +98,7 @@ for f in files:
             return head
         link = html.escape(f"https://www.amazon.com/dp/{asin}?tag={TAG}")
         return (head + f'<a class="pimg" href="{link}" rel="sponsored nofollow noopener" target="_blank">'
-                f'<img src="{html.escape(found[asin])}" alt="" loading="lazy"></a>')
+                f'<img src="{html.escape(found[asin][0])}" data-large="{html.escape(found[asin][1])}" alt="" loading="lazy"></a>')
 
     new = pick_re.sub(fill, s)
     if new != s:
