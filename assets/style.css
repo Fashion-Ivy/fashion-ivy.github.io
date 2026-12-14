@@ -52,7 +52,7 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .look{border-top:1px solid #e3ddd2;padding-top:32px;margin-top:40px;scroll-margin-top:16px}
 .look-num{color:var(--ivy);text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;font-weight:600}
 .look h2{font-size:1.8rem;margin:.2em 0 .6em}
-.look-img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin:8px 0 20px}
+.look-img{width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover;border-radius:4px;margin:8px auto 20px}
 .wear{font-size:.92rem;color:var(--muted)}
 .shop-look{background:#fff;border-radius:4px;padding:18px 20px;margin:20px 0}
 .shop-look h3{margin:0 0 10px;font-size:1.15rem}
@@ -67,7 +67,8 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .end-cta h2{color:#fff;margin-top:0}.end-cta a{color:#fff}.end-cta .btn{background:var(--blush);color:var(--ivy-dark)}.end-cta .btn.ghost{background:transparent;border-color:#fff;color:#fff}
 .end-cta .small{font-size:.85rem;margin-bottom:0}
 @media(max-width:520px){.shop-look li{flex-direction:column;align-items:flex-start}}
-.shop-look li{display:grid;grid-template-columns:96px 1fr auto;gap:16px}
-.pimg{position:relative;display:block}.pimg img{width:96px;height:96px;object-fit:cover;border-radius:4px}
-.pimg small{position:absolute;left:4px;bottom:4px;background:rgba(255,255,255,.85);font-size:.62rem;padding:1px 5px;border-radius:2px;color:var(--muted)}
-@media(max-width:520px){.shop-look li{grid-template-columns:84px 1fr;flex-direction:initial;align-items:center}.pimg img{width:84px;height:84px}.shop-look li .btn{grid-column:1/-1;text-align:center}}
+.shop-look li{display:grid;grid-template-columns:80px 1fr auto;gap:16px}
+.pimg{display:flex;align-items:center;justify-content:center;width:80px;height:80px;background:#fff;border:1px solid #eee8de;border-radius:4px;overflow:hidden}
+.pimg img{max-width:72px;max-height:72px;object-fit:contain}
+.pimg.noimg img{display:none}.pimg.noimg::after{content:"View on Amazon";font-size:.65rem;color:var(--muted);text-align:center;padding:4px}
+@media(max-width:520px){.shop-look li{grid-template-columns:72px 1fr}.pimg{width:72px;height:72px}.pimg img{max-width:64px;max-height:64px}.shop-look li .btn{grid-column:1/-1;text-align:center}}
