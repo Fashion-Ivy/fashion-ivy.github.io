@@ -8,7 +8,8 @@ import base64, glob, html, json, os, re, sys, urllib.request
 
 CLIENT_ID = os.environ.get("CREATORS_CLIENT_ID", "").strip()
 CLIENT_SECRET = os.environ.get("CREATORS_CLIENT_SECRET", "").strip()
-VERSION = (os.environ.get("CREATORS_VERSION") or "3.1").strip()
+_v = re.search(r"([23])(?:\.([123]))?", os.environ.get("CREATORS_VERSION") or "")
+VERSION = f"{_v.group(1)}.{_v.group(2) or '1'}" if _v else "3.1"  # tolerate "v3.1", "3", "Version 2.1"
 TAG = os.environ.get("PARTNER_TAG", "fashionivyblog-20").strip()
 MARKET = "www.amazon.com"
 
