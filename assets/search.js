@@ -36,10 +36,12 @@
         });
       }));
       const shop = parse(await get('shop.html'));
-      shop.querySelectorAll('.card a').forEach(a => {
-        const href = a.getAttribute('href');
+      shop.querySelectorAll('li.pick').forEach(li => {
+        const a = li.querySelector('a.btn'), href = a && a.getAttribute('href');
         if (!href || href === '#') return;
-        items.push({ type: 'Shop', url: href, ext: true, title: txt(a.querySelector('h3')), desc: 'From our shop picks', img: a.querySelector('img')?.getAttribute('src'), body: txt(a), w: 1 });
+        const sec = li.closest('section');
+        items.push({ type: 'Shop', url: href, ext: true, title: txt(li.querySelector('.pick-text strong')), desc: txt(li.querySelector('.pick-text span')),
+          cat: txt(sec && sec.querySelector('h2')), img: li.querySelector('img')?.getAttribute('src'), body: txt(li), w: 1 });
       });
       items.forEach(i => { i.t = norm(i.title); i.all = norm([i.title, i.desc, i.cat, i.body].join(' ')); });
       return items;

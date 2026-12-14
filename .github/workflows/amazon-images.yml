@@ -5,7 +5,7 @@ on:
     - cron: "17 3 * * *"   # daily; Amazon asks for product data to be refreshed every 24h
   push:
     branches: [main]
-    paths: ["posts/**"]
+    paths: ["posts/**", "shop.html"]
 permissions:
   contents: write
 jobs:

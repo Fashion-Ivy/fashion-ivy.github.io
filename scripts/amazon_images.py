@@ -1,6 +1,6 @@
 """Fill product photos on posts from Amazon's Creators API.
 
-Runs in GitHub Actions. Reads every <li class="pick" data-asin="..."> in posts/*.html,
+Runs in GitHub Actions. Reads every <li class="pick" data-asin="..."> in posts/*.html and shop.html,
 asks the Creators API for each product's primary image, and writes it into the card.
 Amazon asks that product data be refreshed at least every 24 hours, so this runs daily.
 """
@@ -78,7 +78,7 @@ def images(asins, auth):
     return out
 
 
-files = glob.glob("posts/*.html")
+files = glob.glob("posts/*.html") + ["shop.html"]
 pick_re = re.compile(r'<li class="pick" data-asin="([A-Z0-9]{10})">(?:<a class="pimg".*?</a>)?', re.S)
 asins = sorted({a for f in files for a in pick_re.findall(open(f, encoding="utf-8").read())})
 print(f"{len(asins)} products")
