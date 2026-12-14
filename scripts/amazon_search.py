@@ -3,7 +3,7 @@
 Run it from the "Search Amazon products" workflow. Each line of QUERIES is one search.
 Only items the API returns are listed, so every result can show a real photo on the site.
 """
-import json, os, re, sys, urllib.request
+import json, os, re, sys, time, urllib.request
 
 sys.argv = sys.argv[:1]
 os.environ.setdefault("CREATORS_CLIENT_ID", "")
@@ -15,6 +15,7 @@ exec(compile(src, spec.origin, "exec"), ns)
 
 auth = ns["token"]()
 for q in [l.strip() for l in os.environ.get("QUERIES", "").splitlines() if l.strip()]:
+    time.sleep(2)  # the API allows about one request per second
     body = json.dumps({"keywords": q, "itemCount": 6, "marketplace": ns["MARKET"], "partnerTag": ns["TAG"],
                        "resources": ["itemInfo.title", "images.primary.medium"]}).encode()
     try:
