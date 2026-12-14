@@ -4,7 +4,7 @@ Runs in GitHub Actions. Reads every <li class="pick" data-asin="..."> in posts/*
 asks the Creators API for each product's primary image, and writes it into the card.
 Amazon asks that product data be refreshed at least every 24 hours, so this runs daily.
 """
-import base64, glob, html, json, os, re, sys, urllib.request
+import base64, glob, html, json, os, re, sys, time, urllib.error, urllib.request
 
 CLIENT_ID = os.environ.get("CREATORS_CLIENT_ID", "").strip()
 CLIENT_SECRET = os.environ.get("CREATORS_CLIENT_SECRET", "").strip()
@@ -18,9 +18,17 @@ if not CLIENT_ID or not CLIENT_SECRET:
 
 
 def post(url, data, headers):
-    req = urllib.request.Request(url, data=data, headers=headers, method="POST")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    """POST JSON, waiting and retrying when Amazon says we're going too fast (HTTP 429)."""
+    for attempt in range(5):
+        time.sleep(1.5)  # the API allows about one request per second
+        req = urllib.request.Request(url, data=data, headers=headers, method="POST")
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or attempt == 4:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def token():
