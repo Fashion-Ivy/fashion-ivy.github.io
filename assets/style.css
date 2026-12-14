@@ -72,3 +72,4 @@ article.post img.lead{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius
 .pick .pimg{flex:0 0 72px;width:72px;height:72px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid #eee8de;border-radius:4px;overflow:hidden}
 .pick .pimg img{max-width:64px;max-height:64px;object-fit:contain}
 @media(max-width:520px){.pick{flex-wrap:wrap;flex-direction:row;align-items:center}.pick .pick-text{flex:1 1 0}.pick .btn{flex:1 1 100%}}
+#latest{scroll-margin-top:16px}
