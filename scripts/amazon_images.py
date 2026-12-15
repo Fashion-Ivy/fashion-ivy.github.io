@@ -81,7 +81,7 @@ def images(asins, auth):
     return out
 
 
-files = glob.glob("posts/*.html") + ["shop.html"]
+files = glob.glob("posts/*.html") + ["shop.html", "index.html"]
 pick_re = re.compile(r'<li class="pick" data-asin="([A-Z0-9]{10})">(?:<a class="pimg".*?</a>)?', re.S)
 asins = sorted({a for f in files for a in pick_re.findall(open(f, encoding="utf-8").read())})
 print(f"{len(asins)} products")

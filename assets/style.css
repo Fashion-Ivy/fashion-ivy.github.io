@@ -127,3 +127,10 @@ header.site nav{display:flex;align-items:center;flex-wrap:wrap}
 .which{background:#fff;border-left:4px solid var(--wine);padding:16px 20px;margin:24px 0;border-radius:0 4px 4px 0}
 .which h2{font-size:1.2rem;margin:0 0 8px}.which ul{margin:0;padding-left:18px}.which li{margin:6px 0}
 .fit{font-size:.95rem;margin:.35em 0}.fit strong{color:var(--ivy)}.fit.skip strong{color:var(--wine)}
+/* home: shop the looks */
+.home-finds{margin-top:8px}
+.home-finds .section-title p{max-width:620px;margin:8px auto 0;color:var(--muted)}
+.home-finds .shop-picks{grid-template-columns:repeat(4,minmax(0,1fr))}
+.home-finds-more{text-align:center;margin:26px 0 0}
+.cats a.cat-finds{background:var(--wine);border-color:var(--wine);color:#fff}
+@media(max-width:820px){.home-finds .shop-picks{grid-template-columns:repeat(2,minmax(0,1fr))}}
