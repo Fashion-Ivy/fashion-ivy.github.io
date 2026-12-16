@@ -36,7 +36,7 @@
         });
       }));
       const shop = parse(await get('shop.html'));
-      shop.querySelectorAll('li.pick').forEach(li => {
+      shop.querySelectorAll('section.shop-group:not(#top-picks) li.pick').forEach(li => {
         const a = li.querySelector('a.btn'), href = a && a.getAttribute('href');
         if (!href || href === '#') return;
         const sec = li.closest('section');
