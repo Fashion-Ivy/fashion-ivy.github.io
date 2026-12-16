@@ -100,9 +100,11 @@ for f in files:
         # link always matches it; fall back to the plain product link.
         rest = m.string[m.end():m.string.find("</li>", m.end())]
         btn = re.search(r'class="btn" href="([^"]+)"', rest)
+        name = re.search(r"<strong>(.*?)</strong>", rest, re.S)
+        alt = re.sub("<[^>]+>", "", name.group(1)).strip().replace('"', "&quot;") if name else ""
         link = btn.group(1) if btn else html.escape(f"https://www.amazon.com/dp/{asin}?tag={TAG}")
         return (head + f'<a class="pimg" href="{link}" rel="sponsored nofollow noopener" target="_blank">'
-                f'<img src="{html.escape(found[asin][0])}" data-large="{html.escape(found[asin][1])}" alt="" loading="lazy"></a>')
+                f'<img src="{html.escape(found[asin][0])}" data-large="{html.escape(found[asin][1])}" alt="{alt}" loading="lazy"></a>')
 
     new = pick_re.sub(fill, s)
     if new != s:

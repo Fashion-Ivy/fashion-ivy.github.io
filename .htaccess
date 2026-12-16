@@ -2,10 +2,21 @@ AddType text/markdown .md
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # One address only: www goes to the bare domain
+  RewriteCond %{HTTP_HOST} ^www\.fashionivy\.online$ [NC]
+  RewriteRule ^(.*)$ https://fashionivy.online/$1 [R=301,L]
+
   RewriteCond %{HTTP:Accept} text/markdown [NC]
   RewriteRule ^$ index.md [L]
 </IfModule>
 
 <IfModule mod_headers.c>
   Header set Link "<https://fashionivy.online/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</IfModule>
+
+# Work files: keep them out of search results
+<IfModule mod_headers.c>
+  <FilesMatch "^(r[0-9]+\.txt|README\.md)$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
 </IfModule>
