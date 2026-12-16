@@ -1,0 +1,70 @@
+{
+  "folder": "assets/img/burgundy-satin-skirt",
+  "style": "Photorealistic fashion editorial photograph, natural light, true-to-life fabric texture and color, 50mm lens. One adult woman in her late twenties with long dark wavy hair and natural makeup; an invented person, not a likeness of anyone real. Edgy minimalist styling with clean lines and dark tones. Show the complete outfit from head to shoes, with the shoes and the full skirt clearly visible and nothing cropped. Wear exactly the garments described and add no other clothing or jewelry. Natural hands. No text, no logos, no watermark.",
+  "reference_note": "Use the attached photo only as a reference: keep the same woman and exactly the same skirt, but change the rest of the outfit, the pose and the setting as described above.",
+  "images": [
+    {
+      "file": "lead.jpg",
+      "ratio": "3:2",
+      "size": [
+        1500,
+        1000
+      ],
+      "prompt": "Wide editorial street photo, full outfit in frame with space around her. She wears a fitted black off-the-shoulder long-sleeve top tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, black patent pointed-toe slingback heels with a slim heel, and a small black leather shoulder bag. She walks along a cobbled street past a warmly lit wine bar with Christmas garlands and string lights at dusk."
+    },
+    {
+      "file": "look-1.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears a fitted black off-the-shoulder long-sleeve top tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, black patent pointed-toe slingback heels with a slim heel, and a small black leather shoulder bag. She stands at the entrance of a candlelit holiday party."
+    },
+    {
+      "file": "look-2.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears an oversized beige cable knit turtleneck sweater, front hem half tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, brown ankle boots with a low block heel, and one chunky gold chain necklace with a toggle clasp over the turtleneck. Cozy dining room at home with a Christmas dinner table behind her."
+    },
+    {
+      "file": "look-3.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears a short black faux leather moto jacket with wide lapels, open over a thin fitted black turtleneck tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, and black lace-up combat boots with a lug sole. City street outside a small music venue at night, wet pavement, neon glow, no readable signs."
+    },
+    {
+      "file": "look-4.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears a tailored single-breasted black blazer over a thin fitted ivory turtleneck tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, and black pointed-toe ballet flats, completely flat. Bright modern office with large windows."
+    },
+    {
+      "file": "look-5.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears a lightweight wine red crewneck sweater tucked into a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, a tonal head-to-toe wine red look with the knit a shade apart from the satin, black ankle boots with a block heel, and chunky gold hoop earrings. Dim, elegant restaurant interior."
+    },
+    {
+      "file": "look-6.jpg",
+      "ratio": "4:5",
+      "size": [
+        1000,
+        1250
+      ],
+      "prompt": "She wears a soft knit black crewneck cropped sweater that ends exactly at the waistband of a high-waisted, floor-grazing wine red (deep burgundy) satin maxi skirt in a smooth A-line cut that flares gently at the hem, no slit, no visible zipper or belt, plain white low-top leather sneakers, and a small black leather crossbody bag, holding a plain takeaway coffee cup. Sunny winter sidewalk outside a cafe."
+    }
+  ]
+}

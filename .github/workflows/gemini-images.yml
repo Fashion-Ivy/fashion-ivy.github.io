@@ -1,0 +1,29 @@
+name: Make outfit photos with Gemini
+on:
+  workflow_dispatch:
+  push:
+    paths: ["assets/prompts/**"]
+permissions:
+  contents: write
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Generate missing photos
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python scripts/gemini_images.py
+      - name: Commit photos
+        if: always()
+        run: |
+          git add assets/img
+          if git diff --cached --quiet; then echo "No new photos"; exit 0; fi
+          git config user.name "fashion-ivy-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Gemini outfit photos"
+          git push
