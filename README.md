@@ -13,3 +13,6 @@ Fashion blog site, hosted free on GitHub Pages. Plain HTML and CSS, no build ste
 
 ## Conversion layout
 After adding or rebuilding a post, run `python3 scripts/funnel_layout.py`. It adds the "#1 pick" box under the title, "Shop this look" jumps, the "Still deciding?" box after Look 3 and the sticky mobile Check price bar (`assets/funnel.js`). It skips posts that already have it.
+
+## Save to Pinterest
+`assets/pin-save.js` adds the button to any `img.lead` in a post and to the home hero photo. New posts copied from an existing one get it automatically.
