@@ -6,6 +6,7 @@ Fashion Ivy is a style blog for edgy minimalist outfit ideas, seasonal looks, wa
 
 - [Home](https://fashionivy.online/): Latest outfit ideas, fashion finds, and featured looks.
 - [About Fashion Ivy](https://fashionivy.online/about.html): The site's purpose, editorial approach, and how fashion picks are selected.
+- [Categories](https://fashionivy.online/categories.html): Outfit posts grouped by occasion: holiday and party, date night, winter and rainy day, work and school.
 - [Shop the Looks](https://fashionivy.online/shop.html): Fashion finds grouped by outfit occasion and style.
 - [Affiliate disclosure](https://fashionivy.online/disclosure.html): Affiliate relationship and Amazon Associate disclosure.
 - [Going-out outfits](https://fashionivy.online/posts/going-out-outfits.html): Winter and New Year's Eve going-out outfit ideas.
