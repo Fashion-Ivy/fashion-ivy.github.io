@@ -276,3 +276,8 @@ footer.site p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap
 .author-av{letter-spacing:.02em;font-size:.8rem}.author-av.big{font-size:1.45rem}
 img.author-av{object-fit:cover;padding:0;background:#eee}
 .author-note{font-size:.8rem;opacity:.75;font-style:italic;margin:.4rem 0}
+/* CTA text never spills out of its button */
+.btn{max-width:100%;box-sizing:border-box;overflow-wrap:break-word}
+.pick .btn,.lb-buy,.sticky-buy .btn{white-space:normal;text-align:center;line-height:1.25;text-wrap:balance}
+@media(max-width:520px){.shop-picks .pick .btn,.pick .btn{letter-spacing:.03em;font-size:.74rem;padding:9px 8px;min-height:40px;display:flex;align-items:center;justify-content:center}}
+@media(max-width:520px){.sticky-buy .btn{max-width:48%;padding:10px 12px}}
