@@ -8,7 +8,7 @@
     const bar = document.createElement('div');
     bar.className = 'sticky-buy'; bar.hidden = true;
     const t = document.createElement('div'); t.className = 'sb-text';
-    const k = document.createElement('span'); k.textContent = 'Our #1 pick';
+    const k = document.createElement('span'); k.textContent = (document.querySelector('.top-pick') && document.querySelector('.top-pick').dataset.sticky) || 'Our #1 pick';
     const n = document.createElement('strong'); n.textContent = li.querySelector('.pick-text strong').textContent;
     t.append(k, n);
     const a = document.createElement('a'); a.className = 'btn'; a.textContent = 'Check price';
