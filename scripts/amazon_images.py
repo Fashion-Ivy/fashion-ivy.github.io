@@ -96,7 +96,11 @@ for f in files:
         head = f'<li class="pick" data-asin="{asin}">'
         if asin not in found:
             return head
-        link = html.escape(f"https://www.amazon.com/dp/{asin}?tag={TAG}")
+        # Reuse the card's own "Check price" link (e.g. an Amazon deep link) so the photo
+        # link always matches it; fall back to the plain product link.
+        rest = m.string[m.end():m.string.find("</li>", m.end())]
+        btn = re.search(r'class="btn" href="([^"]+)"', rest)
+        link = btn.group(1) if btn else html.escape(f"https://www.amazon.com/dp/{asin}?tag={TAG}")
         return (head + f'<a class="pimg" href="{link}" rel="sponsored nofollow noopener" target="_blank">'
                 f'<img src="{html.escape(found[asin][0])}" data-large="{html.escape(found[asin][1])}" alt="" loading="lazy"></a>')
 
