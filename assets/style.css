@@ -245,3 +245,4 @@ footer.site p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap
 .pn-title{font-family:var(--serif);font-size:1rem;line-height:1.3;color:var(--ivy)}
 @media(max-width:520px){.post-nav{gap:10px}.pn{padding:12px}.pn-title{font-size:.9rem}}
 .post-nav a.pn{margin:0;text-transform:none;letter-spacing:0;font-size:inherit}.post-nav .pn-label{text-transform:uppercase;letter-spacing:.08em}
+.toc a{text-transform:none;letter-spacing:0;margin:0;font-size:.98rem;line-height:1.45}
