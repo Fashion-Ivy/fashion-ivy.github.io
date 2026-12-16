@@ -1,0 +1,11 @@
+AddType text/markdown .md
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ index.md [L]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set Link "<https://fashionivy.online/llms.txt>; rel=\"describedby\"; type=\"text/plain\""
+</IfModule>

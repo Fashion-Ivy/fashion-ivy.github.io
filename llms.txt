@@ -1,0 +1,18 @@
+# Fashion Ivy
+
+Fashion Ivy is a style blog for edgy minimalist outfit ideas, seasonal looks, wardrobe guides, and honest fashion finds. It focuses on wearable outfits for real life and links to the pieces used in each look.
+
+## Key pages
+
+- [Home](https://fashionivy.online/): Latest outfit ideas, fashion finds, and featured looks.
+- [About Fashion Ivy](https://fashionivy.online/about.html): The site's purpose, editorial approach, and how fashion picks are selected.
+- [Shop the Looks](https://fashionivy.online/shop.html): Fashion finds grouped by outfit occasion and style.
+- [Affiliate disclosure](https://fashionivy.online/disclosure.html): Affiliate relationship and Amazon Associate disclosure.
+- [Going-out outfits](https://fashionivy.online/posts/going-out-outfits.html): Winter and New Year's Eve going-out outfit ideas.
+- [Rainy-day outfits](https://fashionivy.online/posts/rainy-day-outfits.html): Practical rainy-day outfit ideas.
+- [Business casual outfits](https://fashionivy.online/posts/business-casual-outfits-for-women.html): Polished business-casual outfit ideas for women.
+- [Outfits for school](https://fashionivy.online/posts/outfits-for-school.html): Comfortable and warm school outfit ideas.
+- [Valentine's Day outfits](https://fashionivy.online/posts/valentines-day-outfits.html): Dark romantic Valentine's Day looks.
+- [Royalberry date-night outfits](https://fashionivy.online/posts/royalberry-date-night-outfits.html): Plum and wine date-night outfit ideas.
+- [Cozy dark winter outfits](https://fashionivy.online/posts/cozy-dark-winter-outfits.html): A dark winter capsule wardrobe.
+- [Soft goth Christmas party outfits](https://fashionivy.online/posts/soft-goth-christmas-party-outfits.html): Elegant soft-goth holiday looks.
