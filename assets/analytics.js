@@ -1,19 +1,9 @@
-/* Google Analytics 4 for fashionivy.online.
-   Put the Measurement ID (G-XXXXXXXXXX) below. Empty = analytics off.
-   Also sends an "affiliate_click" event for every Check price / product
-   click, so Amazon clicks can be counted per post and per product. */
+/* Google tag GTM-KB22SJZ2 (Google Analytics) is pasted in the <head> of every
+   page. This file adds an "affiliate_click" event for every Check price /
+   product click, so Amazon clicks can be counted per post and per product. */
 (function () {
-  var GA_ID = '';
-  if (!GA_ID || !/fashionivy\.online$/.test(location.hostname)) return;
-
-  var s = document.createElement('script');
-  s.async = true;
-  s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-  document.head.appendChild(s);
   window.dataLayer = window.dataLayer || [];
-  window.gtag = function () { dataLayer.push(arguments); };
-  gtag('js', new Date());
-  gtag('config', GA_ID);
+  var gtag = window.gtag || function () { dataLayer.push(arguments); };
 
   function isAffiliate(href) { return /(^https?:\/\/)?(www\.)?(amazon\.|amzn\.|link\.amazon)/i.test(href || ''); }
 
