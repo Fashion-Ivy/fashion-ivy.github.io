@@ -11,7 +11,7 @@
     const k = document.createElement('span'); k.textContent = (document.querySelector('.top-pick') && document.querySelector('.top-pick').dataset.sticky) || 'Our #1 pick';
     const n = document.createElement('strong'); n.textContent = li.querySelector('.pick-text strong').textContent;
     t.append(k, n);
-    const a = document.createElement('a'); a.className = 'btn'; a.textContent = 'Check price';
+    const a = document.createElement('a'); a.className = 'btn'; a.textContent = buy.textContent || 'Check price';
     a.href = buy.href; a.target = '_blank'; a.rel = 'sponsored nofollow noopener';
     bar.append(t, a); document.body.append(bar);
     const end = document.querySelector('.end-cta');

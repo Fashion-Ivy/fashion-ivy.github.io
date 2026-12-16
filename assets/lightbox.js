@@ -22,7 +22,7 @@
       const name = li && li.querySelector('.pick-text strong');
       if (name) { const s = document.createElement('strong'); s.textContent = name.textContent; cap.append(s); }
       const a = document.createElement('a');
-      a.className = 'lb-buy'; a.href = link.href; a.target = '_blank'; a.rel = 'sponsored nofollow noopener'; a.textContent = 'Check price';
+      a.className = 'lb-buy'; a.href = link.href; a.target = '_blank'; a.rel = 'sponsored nofollow noopener'; a.textContent = (li && li.querySelector('a.btn') && li.querySelector('a.btn').textContent) || 'Check price';
       cap.append(a);
     } else if (img.alt) {
       cap.textContent = img.alt;
