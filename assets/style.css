@@ -274,3 +274,5 @@ footer.site p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap
 .author-links a{color:var(--wine);font-weight:600}
 @media(max-width:520px){.author-box{flex-direction:column;gap:10px;padding:16px}}
 .author-av{letter-spacing:.02em;font-size:.8rem}.author-av.big{font-size:1.45rem}
+img.author-av{object-fit:cover;padding:0;background:#eee}
+.author-note{font-size:.8rem;opacity:.75;font-style:italic;margin:.4rem 0}
