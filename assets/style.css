@@ -247,10 +247,10 @@ footer.site p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap
 .post-nav a.pn{margin:0;text-transform:none;letter-spacing:0;font-size:inherit}.post-nav .pn-label{text-transform:uppercase;letter-spacing:.08em}
 .toc a{text-transform:none;letter-spacing:0;margin:0;font-size:.98rem;line-height:1.45}
 /* Share buttons (assets/share.js) */
-.share-bar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:14px 0}
+.share-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0}
 .share-label{font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-right:4px}
-.share-btn{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--sage);background:#fff;color:var(--ivy);cursor:pointer;padding:0;text-decoration:none}
-.share-btn:hover{background:var(--wine);border-color:var(--wine);color:#fff}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:0;background:transparent;cursor:pointer;padding:7px;text-decoration:none}
+.share-btn:hover,.share-btn:focus-visible{opacity:.75}
 .share-msg{font-size:.85rem;color:var(--ivy);flex-basis:100%}
 .share-msg:empty{display:none}
 .share-end{justify-content:center;background:#fff;border-radius:8px;padding:16px;margin:32px 0 0}
