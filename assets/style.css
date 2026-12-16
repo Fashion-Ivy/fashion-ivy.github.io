@@ -232,8 +232,6 @@ footer.site p:first-child{display:flex;flex-wrap:wrap;justify-content:center;gap
 .hero-scarf{pointer-events:none}
 .pin-save svg{width:13px;height:13px}.pin-save::before{content:"";position:absolute;inset:-6px}/* keeps the tap area 44px */
 /* Internal links between posts */
-.also{background:#fff;border-left:3px solid var(--wine);padding:14px 18px;border-radius:2px;margin:28px 0}
-.also a{color:var(--wine);font-weight:600}
 .related{margin-top:44px}.related h2{text-align:center;margin-bottom:18px}
 .related-grid{grid-template-columns:repeat(3,1fr);gap:18px}
 .related-grid .card .body{padding:12px 14px 16px}.related-grid .card h3{font-size:1.05rem}.related-grid .card p{display:none}
