@@ -188,3 +188,10 @@ nav a[aria-current="page"]{color:var(--ivy);font-weight:600}
 .shop-jump a.active{background:var(--wine);border-color:var(--wine);color:#fff}
 .show-all{display:block;margin:22px auto 0;cursor:pointer;font:inherit;border:1px solid var(--ivy);color:var(--ivy);background:transparent}
 .show-all:hover{background:var(--ivy);color:#fff}
+/* Mobile: show every tab/chip at once (no sideways scrolling) */
+@media(max-width:820px){
+.shop-jump{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible;padding:8px 0}
+.cat-jump{position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;overflow:visible;padding:8px 0}
+.shop-jump a,.cat-jump a{flex:none;text-align:center;padding:9px 6px;font-size:.8rem;line-height:1.2;display:flex;align-items:center;justify-content:center;min-height:42px;border-radius:22px}
+.cat-jump a.cat-finds{grid-column:1/-1}
+}
