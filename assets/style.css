@@ -281,3 +281,7 @@ img.author-av{object-fit:cover;padding:0;background:#eee}
 .pick .btn,.lb-buy,.sticky-buy .btn{white-space:normal;text-align:center;line-height:1.25;text-wrap:balance}
 @media(max-width:520px){.shop-picks .pick .btn,.pick .btn{letter-spacing:.03em;font-size:.74rem;padding:9px 8px;min-height:40px;display:flex;align-items:center;justify-content:center}}
 @media(max-width:520px){.sticky-buy .btn{max-width:48%;padding:10px 12px}}
+/* Mobile menu: 5 links spread evenly edge to edge, lined up with the search bar */
+@media(max-width:820px){header.site nav{justify-content:space-between;column-gap:0}header.site nav>a{margin:0;padding:6px 0}header.site nav .site-search{flex:0 0 100%}}
+@media(max-width:400px){header.site nav>a{font-size:.8rem;letter-spacing:.05em}}
+@media(max-width:340px){header.site nav>a{font-size:.74rem;letter-spacing:.03em}}
