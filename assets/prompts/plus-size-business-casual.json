@@ -1,0 +1,14 @@
+{
+  "post": "posts/plus-size-business-casual-outfit.html",
+  "folder": "assets/img/plus-size-business-casual",
+  "style": "Photorealistic candid photo that looks shot on an iPhone 15 Pro, natural daylight, true-to-life fabric texture and color. One adult plus size woman in her early thirties (US size 18-20, curvy, full bust and hips) with long dark wavy hair and natural makeup; an invented person, not a likeness of anyone real. Confident, relaxed expression. Edgy minimalist styling with clean lines and neutral tones. Show the complete outfit from head to shoes, nothing cropped. Wear exactly the garments described and add no other clothing or jewelry. Natural hands. No text, no logos, no watermark.",
+  "reference_note": "Use the attached photo only as a reference: keep the same woman, but change the outfit, pose and setting as described above.",
+  "images": [
+    {
+      "file": "lead.jpg",
+      "ratio": "3:2",
+      "size": [1500, 1000],
+      "prompt": "Wide shot, full outfit in frame with space around her. She walks mid-stride, one foot stepping toward the camera, through a bright modern open-plan office with tall windows, plants and polished concrete floors. She wears a relaxed-fit camel open-front drape blazer with soft unstructured shoulders, sleeves lightly pushed up to just below the elbow, over a fitted black mock-neck long-sleeve bodysuit tucked into high-waisted black wide-leg trousers that swing open as she steps, and black pointed-toe loafers. Small gold hoop earrings and a black leather tote on her shoulder."
+    }
+  ]
+}
