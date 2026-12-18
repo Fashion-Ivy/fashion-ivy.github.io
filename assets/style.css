@@ -329,3 +329,8 @@ header.site .search-panel .site-search{margin:0;width:100%;max-width:560px;margi
  .grid .card .eyebrow,.grid .card p{display:none}
  .grid .card h3{font-size:1rem;margin:0}
 }
+/* Back to top */
+.to-top-band{background:#fff0f6;border-top:4px solid var(--pink);padding:44px 20px;text-align:center}
+.to-top{display:inline-flex;align-items:center;gap:16px;padding:14px 40px;border:2px solid #d6cfd3;border-radius:999px;background:#fff;color:#d6337a;font-family:var(--serif);font-weight:700;font-size:1.45rem;letter-spacing:.06em;text-decoration:none;line-height:1}
+.to-top:hover,.to-top:focus-visible{border-color:var(--pink);color:var(--ivy)}
+.to-top svg{flex:none}

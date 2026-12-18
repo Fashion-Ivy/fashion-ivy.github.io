@@ -20,3 +20,10 @@ AddType text/markdown .md
     Header set X-Robots-Tag "noindex"
   </FilesMatch>
 </IfModule>
+
+# Pages: always check for a newer copy, so visitors never see an old layout
+<IfModule mod_headers.c>
+  <FilesMatch "\.html?$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>

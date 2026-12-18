@@ -28,3 +28,11 @@
   });
   document.addEventListener('click', function (e) { if (!header.contains(e.target)) closeAll(); });
 })();
+// Back to top: smooth scroll
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a.to-top');
+  if (!a) return;
+  e.preventDefault();
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+});
