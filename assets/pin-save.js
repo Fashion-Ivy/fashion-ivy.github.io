@@ -1,8 +1,8 @@
-/* Adds a "Save to Pinterest" button to the homepage hero photo and every post's lead photo.
+/* Adds a "Save to Pinterest" button to every post's lead photo (the home hero has a Shop this outfit badge instead).
    Uses Pinterest's plain share link, so no Pinterest script or cookie loads on the page.
    The pin gets a tall 2:3 version of the photo, the page title + description, and a link back here. */
 (function () {
-  var photos = document.querySelectorAll('article.post img.lead, .hero-pic > img:not(.hero-scarf)');
+  var photos = document.querySelectorAll('article.post img.lead');
   if (!photos.length) return;
   var get = function (sel, attr) { var el = document.querySelector(sel); return el ? el.getAttribute(attr) || '' : ''; };
   var url = get('link[rel="canonical"]', 'href') || location.origin + location.pathname;

@@ -1,6 +1,6 @@
 /* Click a photo to see it bigger. Product photos also get a Check price button. */
 {
-  const sel = 'article.post img.lead, img.look-img, .hero img:not(.hero-scarf), main.page img, .pimg img';
+  const sel = 'article.post img.lead, img.look-img, main.page img, .pimg img';
   const lb = document.createElement('div');
   lb.className = 'lb'; lb.hidden = true;
   lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged photo');
