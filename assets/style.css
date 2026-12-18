@@ -366,3 +366,6 @@ header.site .search-panel .site-search{margin:0;width:100%;max-width:560px;margi
  .hero-v2 .hero-scarf{display:none}
 }
 @media(max-width:520px){.hero-v2 .hero-ctas{flex-direction:column;align-items:stretch}.hero-v2 .hero-ctas .btn{width:100%}.hero-latest{display:block;text-align:center}}
+/* Portrait lead photo (full outfit) */
+article.post img.lead.lead-tall{aspect-ratio:2/3;height:auto;max-width:520px;margin-left:auto;margin-right:auto}
+.pin-wrap:has(img.lead-tall){max-width:520px;margin-left:auto;margin-right:auto}
