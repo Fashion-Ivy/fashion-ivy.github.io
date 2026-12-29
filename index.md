@@ -7,6 +7,7 @@ Fashion Ivy shares wearable outfit ideas, wardrobe guides, seasonal edits, and h
 ## Browse
 
 - [Fashion finds](https://fashionivy.online/shop.html)
+- [Spring outfits](https://fashionivy.online/posts/edgy-minimalist-spring-outfits.html)
 - [Going-out outfits](https://fashionivy.online/posts/going-out-outfits.html)
 - [Rainy-day outfits](https://fashionivy.online/posts/rainy-day-outfits.html)
 - [Business casual outfits](https://fashionivy.online/posts/business-casual-outfits-for-women.html)
