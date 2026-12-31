@@ -44,7 +44,7 @@ for f in sorted(glob.glob("posts/*.html")):
         sec = m.group(0)
         lid = re.match(r'<section class="look" id="([^"]+)">', sec).group(1)
         sec = re.sub(r'(<div class="look-num">.*?</div>\n<h2>.*?</h2>)',
-                     lambda h: h.group(1) + f'\n<a class="look-jump" href="#shop-{lid}">Shop this look &darr;</a>', sec, count=1, flags=re.S)
+                     lambda h: h.group(1) + f'\n<a class="look-jump" href="#shop-{lid}">Shop now &darr;</a>', sec, count=1, flags=re.S)
         sec = sec.replace('<div class="shop-look">', f'<div class="shop-look" id="shop-{lid}">', 1)
         return sec
     s = re.sub(r'<section class="look" id="[^"]+">.*?</section>', look_fix, s, flags=re.S)
@@ -55,7 +55,7 @@ for f in sorted(glob.glob("posts/*.html")):
     end = s.index("</section>", looks[k].start()) + len("</section>")
     mid = ('\n<div class="mid-cta"><div><strong>Still deciding?</strong> '
            f'Start with our #1 pick, the {html.escape(name)}. It\'s the piece that does the most work in Look 1.</div>'
-           f'<div class="mid-cta-btns"><a class="btn buy" href="{link}" rel="sponsored nofollow noopener" target="_blank">Check price</a>'
+           f'<div class="mid-cta-btns"><a class="btn buy" href="{link}" rel="sponsored nofollow noopener" target="_blank">Shop now</a>'
            '<a class="btn ghost" href="#which">Help me choose</a></div></div>\n')
     s = s[:end] + mid + s[end:]
 

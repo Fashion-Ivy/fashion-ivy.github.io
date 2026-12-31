@@ -369,3 +369,12 @@ header.site .search-panel .site-search{margin:0;width:100%;max-width:560px;margi
 /* Portrait lead photo (full outfit) */
 article.post img.lead.lead-tall{aspect-ratio:2/3;height:auto;max-width:520px;margin-left:auto;margin-right:auto}
 .pin-wrap:has(img.lead-tall){max-width:520px;margin-left:auto;margin-right:auto}
+/* Desktop: menu links always visible in the top bar (no menu button) */
+@media(min-width:821px){
+.menu-toggle{display:none}
+header.site .wrap.hdr-bar{grid-template-columns:1fr 48px}
+.hdr-bar .logo{justify-self:start}
+.site-menu,.site-menu[hidden]{display:block;top:0;height:var(--hdr);background:none;border-top:0;box-shadow:none;pointer-events:none}
+header.site .site-menu .wrap{height:100%;justify-content:flex-end;align-items:center;flex-wrap:nowrap;gap:30px;padding:0 88px 0 230px}
+header.site .site-menu a{pointer-events:auto;padding:12px 0;font-size:.92rem;letter-spacing:.08em}
+}
